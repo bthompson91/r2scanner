@@ -1,0 +1,11 @@
+// tapirscan/browser/high: tapirscan/browser with only the high WASM bundled.
+import { BrowserScanner, oneShot } from "./browser-scanner.js";
+export * from "./browser-types.js";
+/** tapirscan/browser's Scanner in high mode; bundlers emit only its WASM file. */
+export class Scanner extends BrowserScanner {
+    constructor(options = {}) {
+        super(options, () => new Worker(new URL("./browser-worker-high.js", import.meta.url), { type: "module" }), "high");
+    }
+}
+/** Scan or inspect one image with a temporary scanner. Reuse a Scanner for several images. */
+export const { scan, inspect } = oneShot(Scanner);
